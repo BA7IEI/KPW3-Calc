@@ -1,0 +1,39 @@
+{
+  "items": [
+    {
+      "name": "KPW3 计算器",
+      "items": [
+        {
+          "name": "启动计算器",
+          "action": "/mnt/us/extensions/kpw3-calc/launch.sh start",
+          "exitmenu": true
+        },
+        {
+          "name": "停止计算器",
+          "action": "/mnt/us/extensions/kpw3-calc/launch.sh stop",
+          "exitmenu": true
+        },
+        {
+          "name": "演示计算（无需手指）",
+          "action": "/mnt/us/extensions/kpw3-calc/launch.sh demo",
+          "exitmenu": true
+        },
+        {
+          "name": "设备自检（画测试图）",
+          "action": "/mnt/us/extensions/kpw3-calc/launch.sh selftest",
+          "exitmenu": true
+        },
+        {
+          "name": "查看环境信息",
+          "action": "/mnt/us/extensions/kpw3-calc/launch.sh probe",
+          "exitmenu": true
+        },
+        {
+          "name": "检查退出还原条件",
+          "action": "/mnt/us/extensions/kpw3-calc/launch.sh snapcheck",
+          "exitmenu": true
+        }
+      ]
+    }
+  ]
+}

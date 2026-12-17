@@ -1,0 +1,84 @@
+# KPW3 计算器配置。所有项都可省略，省略即用默认值。
+# 复制为 config.ini 后按需修改：cp config.ini.example config.ini
+
+# ---------------------------------------------------------------- 屏幕 ----
+# 留空则从帧缓冲自动读取（KPW3 是 1072x1448）。
+# width  = 1072
+# height = 1448
+
+# ---------------------------------------------------------------- 触摸 ----
+# 触摸设备节点；留空按 /sys/class/input/eventN/device/name 自动查找。
+# KPW3 上是 cyttsp4_mt -> /dev/input/event1。
+# touch_device = /dev/input/event1
+
+# 独占触摸面板。开启后系统 UI 收不到点击，计算器退出时自动释放。
+# grab_touch = true
+
+# 坐标变换。KPW3 的触摸坐标已经是面板像素（X 0..1071, Y 0..1447），默认不需要。
+# 只有当按键位置和手指对不上时才需要打开：
+# swap_xy  = false
+# mirror_x = false
+# mirror_y = false
+
+# ------------------------------------------------------------ 墨水屏刷新 ----
+# 按键/数字变化用 du 波形（纯黑白，最快）；全屏去残影用 gc16。
+# waveform_draw  = du
+# waveform_full  = gc16
+
+# 全屏刷新时是否使用 UPDATE_MODE_FULL（会黑闪一次，去残影最彻底）。
+# partial = 用局部模式刷全屏（不黑闪，默认）；full = 强制全屏模式。
+# full_update_mode = partial
+
+# 每多少次局部刷新后做一次全屏去残影。计算器只有黑白字，8 次足够干净。
+# full_refresh_every = 8
+
+# 两次物理刷新之间的最小间隔（毫秒）。调小更跟手，但可能排队。
+# min_update_interval_ms = 90
+
+# 刷新区域向外对齐到多少像素（EPDC 对对齐的区域更友好）。
+# align_region = 8
+
+# ---------------------------------------------------------------- 行为 ----
+# 运行期间阻止屏保盖住计算器，退出时自动还原。
+# prevent_screensaver = true
+
+# 画布左下角显示调试信息（最近一次触摸坐标 + 刷新计数）。
+# debug_overlay = false
+
+# 启动时先切到书架再接管屏幕：这样退出时还原的就是主界面。
+# go_home_on_start = true
+# go_home_on_exit  = true
+
+# 启动后等待首页画完的秒数。
+# start_settle_seconds = 2
+
+# 回主界面的重试次数（失败后回退到 restart framework）。
+# home_retries = 4
+
+# ------------------------------------------------------ 退出还原（重要） ----
+# 屏幕顶部这条带（状态栏 + 书架工具栏，KPW3 上是 y 0..163）appmgrd 从来不会重绘。
+# 所以启动截图必须先通过校验才会被用作"退出时还原"的画面：
+#   1) 屏幕已经停止变化（相隔 snapshot_settle_ms 的两次采样完全一致）；
+#   2) 状态栏和工具栏的"有墨像素占比"落在合理区间内（本机正常首页约 8%）。
+# 校验不通过时不会写回任何东西，退出改为 restart framework（慢几秒，但一定干净）。
+
+# 顶部带的起点与高度（像素）。
+# chrome_top  = 43
+# chrome_rows = 121
+
+# 允许的墨迹占比区间（百分比）。
+# chrome_min_ink_pct = 1
+# chrome_max_ink_pct = 35
+
+# 关闭校验 = 无条件信任当前屏幕。只有当你的固件顶部长得完全不像 KPW3 默认时才需要。
+# verify_snapshot = true
+
+# 最多尝试几次、每次采样间隔、等待屏幕稳定的上限（毫秒）。
+# snapshot_attempts    = 3
+# snapshot_settle_ms   = 600
+# snapshot_max_wait_ms = 3000
+
+# ---------------------------------------------------------------- 路径 ----
+# 留空则默认为程序所在目录下的 data/。
+# data_dir = /mnt/us/extensions/kpw3-calc/data
+# log_file = /mnt/us/extensions/kpw3-calc/data/app.log
